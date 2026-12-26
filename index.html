@@ -4,11 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-
-<title>Rizwan Khan | Data Research & Data Quality Specialist</title>
-
-<meta name="description" content="Professional portfolio of Rizwan Khan - Data Research, Data Management, Data Quality, Excel, MIS Reporting and Python Automation.">
+<meta name="theme-color" content="#050816">
+<title>Rizwan Khan | Data Research & AI Automation</title>
+<meta name="description" content="Rizwan Khan - Data Research, Data Quality, Data Management, Analytics and AI Automation Professional.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,25 +14,22 @@
 
 <style>
 :root {
-  --bg: #0b1220;
-  --surface: #111c2e;
-  --surface2: #16243a;
+  --bg: #050816;
+  --surface: rgba(15, 23, 48, .78);
+  --surface2: #101b35;
   --blue: #60a5fa;
-  --cyan: #38bdf8;
-  --white: #f1f5f9;
-  --muted: #9aabc1;
-  --border: rgba(148,163,184,.16);
+  --cyan: #22d3ee;
+  --purple: #a78bfa;
+  --white: #edf4ff;
+  --muted: #9aaac5;
+  --border: rgba(125, 160, 220, .18);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 85px;
 }
 
 body {
@@ -43,12 +38,10 @@ body {
   font-family: 'DM Sans', sans-serif;
   line-height: 1.7;
   overflow-x: hidden;
+  cursor: none;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+a { color: inherit; text-decoration: none; }
 
 .container {
   width: min(1120px, 90%);
@@ -60,29 +53,88 @@ h1, h2, h3, .logo {
 }
 
 section {
-  padding: 100px 0;
+  padding: 105px 0;
+  position: relative;
 }
 
 .section-label {
-  color: var(--blue);
-  font-size: 12px;
+  color: var(--cyan);
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 .section-title {
-  font-size: clamp(30px, 4vw, 43px);
+  font-size: clamp(30px, 4vw, 45px);
   line-height: 1.2;
-  margin-bottom: 18px;
   letter-spacing: -1.5px;
+  margin-bottom: 18px;
 }
 
 .section-intro {
   color: var(--muted);
-  max-width: 650px;
-  margin-bottom: 45px;
+  max-width: 680px;
+  margin-bottom: 43px;
+}
+
+/* BACKGROUND EFFECTS */
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .65;
+}
+
+.mouse-glow {
+  position: fixed;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(34,211,238,.09), rgba(96,165,250,.035) 42%, transparent 70%);
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot, .cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 3000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan);
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(34,211,238,.7);
+  transition: width .2s, height .2s, border-color .2s;
+}
+
+.cursor-ring.hover {
+  width: 52px;
+  height: 52px;
+  border-color: var(--purple);
+}
+
+main, header, footer {
+  position: relative;
+  z-index: 2;
 }
 
 /* NAVIGATION */
@@ -90,10 +142,11 @@ section {
 header {
   position: fixed;
   top: 0;
+  left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(11,18,32,.88);
-  backdrop-filter: blur(16px);
+  background: rgba(5,8,22,.78);
+  backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -105,19 +158,17 @@ nav {
 }
 
 .logo {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -1px;
 }
 
-.logo span {
-  color: var(--blue);
-}
+.logo span { color: var(--cyan); }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 27px;
+  gap: 26px;
   list-style: none;
 }
 
@@ -127,15 +178,15 @@ nav {
   transition: .3s;
 }
 
-.nav-links a:hover {
-  color: var(--blue);
+.nav-links a:hover, .nav-links a.active {
+  color: var(--cyan);
 }
 
 .nav-contact {
-  padding: 10px 18px;
-  border: 1px solid var(--blue);
+  padding: 9px 17px;
+  border: 1px solid rgba(34,211,238,.5);
   border-radius: 6px;
-  color: var(--blue) !important;
+  color: var(--cyan) !important;
 }
 
 /* HERO */
@@ -144,40 +195,51 @@ nav {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 120px;
-  position: relative;
+  padding-top: 125px;
   overflow: hidden;
 }
 
 .hero::before {
   content: "";
   position: absolute;
-  width: 500px;
-  height: 500px;
-  background: rgba(37,99,235,.12);
-  filter: blur(130px);
+  width: 600px;
+  height: 600px;
+  right: -180px;
+  top: 80px;
   border-radius: 50%;
-  right: -150px;
-  top: 100px;
+  background: rgba(59,130,246,.12);
+  filter: blur(120px);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  left: -180px;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(139,92,246,.09);
+  filter: blur(120px);
 }
 
 .hero-content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   max-width: 850px;
 }
 
 .availability {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
+  padding: 8px 16px;
   border: 1px solid var(--border);
-  background: var(--surface);
   border-radius: 30px;
-  padding: 7px 15px;
+  background: var(--surface);
   color: #a7f3d0;
   font-size: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
 }
 
 .dot {
@@ -185,26 +247,56 @@ nav {
   height: 7px;
   background: #34d399;
   border-radius: 50%;
+  box-shadow: 0 0 12px #34d399;
+  animation: pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .35; box-shadow: 0 0 2px #34d399; }
 }
 
 .hero h1 {
-  font-size: clamp(43px, 7vw, 78px);
+  font-size: clamp(45px, 7vw, 82px);
   line-height: 1.08;
-  letter-spacing: -3px;
+  letter-spacing: -3.5px;
   margin-bottom: 23px;
 }
 
 .gradient {
-  background: linear-gradient(90deg, #60a5fa, #38bdf8);
+  background: linear-gradient(100deg, var(--blue), var(--cyan), var(--purple));
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+  to { background-position: 200% center; }
+}
+
+.typing-line {
+  color: var(--cyan);
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-weight: 600;
+  min-height: 38px;
+  margin-bottom: 18px;
+}
+
+.typing-line span {
+  border-right: 2px solid var(--cyan);
+  padding-right: 5px;
+  animation: blink .8s infinite;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
 }
 
 .hero-description {
   color: var(--muted);
-  font-size: 17px;
-  max-width: 650px;
+  font-size: 16px;
+  max-width: 680px;
   margin-bottom: 32px;
 }
 
@@ -217,30 +309,35 @@ nav {
 .btn {
   padding: 13px 23px;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: .3s;
 }
 
 .btn-primary {
-  background: var(--blue);
-  color: #08111f;
+  background: linear-gradient(100deg, var(--blue), var(--cyan));
+  color: #06101d;
+  box-shadow: 0 0 25px rgba(34,211,238,.16);
 }
 
 .btn-primary:hover {
-  background: #93c5fd;
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px rgba(34,211,238,.35);
 }
 
 .btn-outline {
   border: 1px solid var(--border);
   color: var(--white);
+  background: rgba(255,255,255,.02);
 }
 
 .btn-outline:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translateY(-3px);
 }
 
 .hero-tags {
@@ -252,11 +349,18 @@ nav {
 
 .hero-tags span {
   padding: 7px 13px;
-  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 5px;
+  background: var(--surface);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.hero-tags span:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  transform: translateY(-3px);
 }
 
 /* ABOUT */
@@ -264,23 +368,23 @@ nav {
 .about-grid {
   display: grid;
   grid-template-columns: 1.2fr .8fr;
-  gap: 50px;
+  gap: 48px;
   align-items: start;
 }
 
 .about-text {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   margin-bottom: 17px;
 }
 
 .about-highlight {
-  border-left: 3px solid var(--blue);
-  padding: 15px 20px;
+  border-left: 3px solid var(--cyan);
+  padding: 16px 20px;
   background: var(--surface);
-  color: #cbd5e1;
-  border-radius: 0 7px 7px 0;
-  margin-top: 25px;
+  border-radius: 0 8px 8px 0;
+  color: #d4e4fa;
+  margin-top: 24px;
 }
 
 .stats {
@@ -289,27 +393,40 @@ nav {
   gap: 15px;
 }
 
-.stat-card {
+.stat-card, .skill-card, .project-card, .education-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 24px 20px;
-  border-radius: 10px;
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  transition: transform .35s, border-color .35s, box-shadow .35s;
+}
+
+.stat-card {
+  padding: 25px 20px;
+}
+
+.stat-card:hover, .skill-card:hover, .project-card:hover, .education-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(34,211,238,.6);
+  box-shadow: 0 12px 35px rgba(0,0,0,.2), 0 0 20px rgba(34,211,238,.06);
 }
 
 .stat-card h3 {
-  color: var(--blue);
   font-size: 30px;
+  color: var(--cyan);
 }
 
 .stat-card p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 /* SKILLS */
 
-.skills-section {
-  background: #0e1929;
+.skills-section, .experience-section {
+  background: rgba(10,17,38,.68);
+  border-top: 1px solid rgba(125,160,220,.07);
+  border-bottom: 1px solid rgba(125,160,220,.07);
 }
 
 .skills-grid {
@@ -319,31 +436,22 @@ nav {
 }
 
 .skill-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 25px;
-  transition: .3s;
-}
-
-.skill-card:hover, .project-card:hover {
-  border-color: rgba(96,165,250,.6);
-  transform: translateY(-5px);
+  padding: 26px;
 }
 
 .skill-icon {
-  font-size: 25px;
+  font-size: 27px;
   margin-bottom: 15px;
 }
 
 .skill-card h3 {
   font-size: 17px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
 .skill-card p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 /* PROJECTS */
@@ -355,28 +463,39 @@ nav {
 }
 
 .project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
   padding: 28px;
-  transition: .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  right: -80px;
+  top: -80px;
+  background: rgba(34,211,238,.08);
+  filter: blur(35px);
+  border-radius: 50%;
 }
 
 .project-number {
-  color: var(--blue);
+  color: var(--cyan);
   font-family: 'Space Grotesk';
-  font-size: 13px;
-  margin-bottom: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 19px;
 }
 
 .project-card h3 {
-  font-size: 21px;
+  font-size: 20px;
   margin-bottom: 12px;
 }
 
 .project-card p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin-bottom: 20px;
 }
 
@@ -387,29 +506,25 @@ nav {
 }
 
 .project-tags span {
-  color: #93c5fd;
-  background: rgba(59,130,246,.10);
-  border: 1px solid rgba(96,165,250,.15);
+  color: #a5e8f7;
+  background: rgba(34,211,238,.07);
+  border: 1px solid rgba(34,211,238,.15);
   padding: 5px 9px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 10px;
 }
 
 /* EXPERIENCE */
 
-.experience-section {
-  background: #0e1929;
-}
-
 .timeline {
   max-width: 850px;
-  border-left: 1px solid #334155;
+  border-left: 1px solid rgba(34,211,238,.35);
   margin-left: 8px;
 }
 
 .timeline-item {
   position: relative;
-  padding: 0 0 40px 32px;
+  padding: 0 0 42px 32px;
 }
 
 .timeline-item::before {
@@ -417,16 +532,16 @@ nav {
   position: absolute;
   width: 11px;
   height: 11px;
-  background: var(--blue);
+  background: var(--cyan);
   border-radius: 50%;
   left: -6px;
   top: 7px;
-  box-shadow: 0 0 15px rgba(96,165,250,.5);
+  box-shadow: 0 0 16px rgba(34,211,238,.65);
 }
 
 .timeline-date {
-  color: var(--blue);
-  font-size: 12px;
+  color: var(--cyan);
+  font-size: 11px;
   font-weight: 700;
   margin-bottom: 7px;
 }
@@ -438,7 +553,7 @@ nav {
 
 .company {
   color: #cbd5e1;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   margin-bottom: 12px;
 }
@@ -446,209 +561,214 @@ nav {
 .timeline-item ul {
   padding-left: 18px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
-.timeline-item li {
-  margin-bottom: 7px;
-}
+.timeline-item li { margin-bottom: 7px; }
 
 /* EDUCATION */
 
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(3,1fr);
   gap: 18px;
 }
 
-.education-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 25px;
-  border-radius: 9px;
-}
+.education-card { padding: 25px; }
 
 .education-card h3 {
-  font-size: 18px;
+  font-size: 17px;
   margin-bottom: 7px;
 }
 
 .education-card p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 
 /* CONTACT */
 
 .contact-box {
-  background: linear-gradient(130deg,#142943,#102038);
-  border: 1px solid rgba(96,165,250,.25);
-  border-radius: 14px;
-  padding: 55px 35px;
+  background: linear-gradient(130deg, rgba(20,41,67,.9), rgba(22,20,55,.85));
+  border: 1px solid rgba(34,211,238,.25);
+  border-radius: 16px;
+  padding: 60px 30px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-box::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  background: rgba(34,211,238,.07);
+  filter: blur(80px);
+  border-radius: 50%;
+}
+
+.contact-box > * {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-box h2 {
-  font-size: clamp(30px,4vw,44px);
+  font-size: clamp(30px,4vw,46px);
+  line-height: 1.2;
   margin-bottom: 15px;
 }
 
 .contact-box p {
   color: var(--muted);
-  max-width: 550px;
+  max-width: 560px;
   margin: 0 auto 27px;
+  font-size: 14px;
 }
 
 .contact-links {
   display: flex;
   justify-content: center;
-  gap: 15px;
+  gap: 13px;
   flex-wrap: wrap;
-  margin-top: 25px;
+  margin-top: 24px;
 }
 
 .contact-links a {
-  color: #bfdbfe;
-  font-size: 13px;
-  padding: 8px 13px;
+  color: #b9eafa;
+  font-size: 12px;
+  padding: 9px 14px;
   border: 1px solid var(--border);
   border-radius: 5px;
+  transition: .3s;
+}
+
+.contact-links a:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
 }
 
 /* FOOTER */
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 25px 0;
+  padding: 26px 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   text-align: center;
 }
 
-footer span {
-  color: var(--blue);
+footer span { color: var(--cyan); }
+
+/* SCROLL REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .75s ease, transform .75s ease;
 }
 
-/* ANIMATIONS */
-
-.fade-up {
-  animation: fadeUp .8s ease both;
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* SCROLL PROGRESS */
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan), var(--purple));
+  z-index: 2000;
 }
 
 /* MOBILE */
 
 @media(max-width:850px) {
-  .nav-links {
-    gap: 12px;
-  }
-
-  .nav-links a {
-    font-size: 11px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
+  .about-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .education-grid { grid-template-columns: repeat(2,1fr); }
+  .nav-links { gap: 14px; }
 }
 
 @media(max-width:600px) {
-  section {
-    padding: 75px 0;
-  }
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring, .mouse-glow { display: none; }
 
-  nav {
-    height: 65px;
-  }
-
-  .nav-links {
-    gap: 12px;
-  }
-
+  section { padding: 78px 0; }
+  nav { height: 66px; }
+  .nav-links { gap: 12px; }
   .nav-links li:nth-child(2),
   .nav-links li:nth-child(3),
-  .nav-links li:nth-child(4) {
-    display: none;
-  }
+  .nav-links li:nth-child(4) { display: none; }
 
-  .nav-contact {
-    padding: 7px 11px;
-  }
+  .nav-links a { font-size: 11px; }
+  .nav-contact { padding: 7px 11px; }
 
-  .hero {
-    min-height: 90vh;
-  }
+  .hero { min-height: 90vh; }
+  .hero h1 { letter-spacing: -2px; }
+  .hero-description { font-size: 14px; }
 
-  .hero h1 {
-    letter-spacing: -2px;
-  }
-
-  .hero-description {
-    font-size: 15px;
-  }
-
-  .skills-grid,
-  .projects-grid,
-  .education-grid {
+  .skills-grid, .projects-grid, .education-grid {
     grid-template-columns: 1fr;
   }
 
-  .contact-box {
-    padding: 40px 20px;
-  }
+  .contact-box { padding: 42px 18px; }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media(pointer: coarse) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring, .mouse-glow { display: none; }
+}
+
+@media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     animation: none !important;
     transition: none !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="particles"></canvas>
+<div class="mouse-glow" id="mouseGlow"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
 <header>
   <div class="container">
     <nav>
       <a href="#home" class="logo">RK<span>.</span></a>
-
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Work</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact" class="nav-contact">Contact</a></li>
+        <li><a href="#contact" class="nav-contact">Connect ↗</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<!-- HERO -->
+<main>
 
 <section class="hero" id="home">
   <div class="container">
-    <div class="hero-content fade-up">
-
+    <div class="hero-content">
       <div class="availability">
         <span class="dot"></span>
-        Data Research & Data Management Professional
+        Data Research · Data Quality · AI Automation
       </div>
 
       <h1>
@@ -656,21 +776,20 @@ footer span {
         <span class="gradient">Rizwan Khan.</span>
       </h1>
 
+      <div class="typing-line">
+        I specialize in <span id="typingText">Data Research</span>
+      </div>
+
       <p class="hero-description">
         I turn complex data into meaningful insights through
         data research, data quality, analytics and intelligent
-        automation. I specialize in building accurate databases,
-        improving data processes and supporting smarter business decisions.
+        automation. I build accurate databases, improve data
+        processes and support smarter business decisions.
       </p>
 
       <div class="buttons">
-        <a href="#projects" class="btn btn-primary">
-          Explore My Work ↗
-        </a>
-
-        <a href="#contact" class="btn btn-outline">
-          Let's Connect
-        </a>
+        <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
       </div>
 
       <div class="hero-tags">
@@ -680,28 +799,22 @@ footer span {
         <span>CRM Management</span>
         <span>AI & Automation</span>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-
 <section id="about">
   <div class="container">
-
-    <div class="section-label">01 / About Me</div>
-    <h2 class="section-title">A little about my professional journey.</h2>
+    <div class="section-label reveal">01 / About Me</div>
+    <h2 class="section-title reveal">A little about my professional journey.</h2>
 
     <div class="about-grid">
-
-      <div>
+      <div class="reveal">
         <p class="about-text">
           I'm a Data Management and Research Specialist with
           7+ years of professional experience across data analysis,
           market research, MIS reporting, CRM management and accounting.
         </p>
-
         <p class="about-text">
           Currently working with Information Security Media Group
           (ISMG), I focus on global data mining and secondary research,
@@ -710,410 +823,441 @@ footer span {
           validating business contacts, enriching databases and
           maintaining high data quality standards.
         </p>
-
         <p class="about-text">
           Throughout my career, I have worked with outsourcing,
           manufacturing and consulting environments, developing
           practical expertise in data handling, research,
           reconciliation and business operations.
         </p>
-
         <p class="about-text">
           I also explore AI tools and automation to make research
           and data workflows more efficient.
         </p>
-
         <div class="about-highlight">
           My approach is simple: accurate data, meaningful research
           and efficient processes create better business decisions.
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat-card">
-          <h3>7+</h3>
-          <p>Years of Experience</p>
-        </div>
-
-        <div class="stat-card">
-          <h3>95%+</h3>
-          <p>Data Accuracy Target / CV</p>
-        </div>
-
-        <div class="stat-card">
-          <h3>80–120+</h3>
-          <p>Corporate Emails Verified Daily / CV</p>
-        </div>
-
-        <div class="stat-card">
-          <h3>3+</h3>
-          <p>Professional Industries</p>
-        </div>
+      <div class="stats reveal">
+        <div class="stat-card"><h3>7+</h3><p>Years of Experience</p></div>
+        <div class="stat-card"><h3>95%+</h3><p>Data Accuracy Target / CV</p></div>
+        <div class="stat-card"><h3>80–120+</h3><p>Corporate Emails Verified Daily / CV</p></div>
+        <div class="stat-card"><h3>3+</h3><p>Professional Industries</p></div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-
 <section class="skills-section" id="skills">
   <div class="container">
-
-    <div class="section-label">02 / Expertise</div>
-    <h2 class="section-title">Skills & Technologies</h2>
-
-    <p class="section-intro">
+    <div class="section-label reveal">02 / Expertise</div>
+    <h2 class="section-title reveal">Skills & Technologies</h2>
+    <p class="section-intro reveal">
       A combination of analytical, research, data management
       and technology skills developed through practical experience.
     </p>
 
     <div class="skills-grid">
-
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <div class="skill-icon">📊</div>
         <h3>Data Analysis & Excel</h3>
-        <p>
-          Advanced Excel, Pivot Tables, VLOOKUP, INDEX & MATCH,
-          data validation, filtering, data cleaning and MIS reporting.
-        </p>
+        <p>Advanced Excel, Pivot Tables, VLOOKUP, INDEX & MATCH, data validation, filtering, data cleaning and MIS reporting.</p>
       </div>
-
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <div class="skill-icon">🔎</div>
         <h3>Data & Market Research</h3>
-        <p>
-          Secondary research, market intelligence, company research,
-          contact discovery, database building and data extraction.
-        </p>
+        <p>Secondary research, market intelligence, company research, contact discovery, database building and data extraction.</p>
       </div>
-
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <div class="skill-icon">🗂️</div>
         <h3>CRM & Sales Intelligence</h3>
-        <p>
-          Salesforce, SAP C4C, HubSpot, Marketo,
-          LinkedIn Sales Navigator and contact database management.
-        </p>
+        <p>Salesforce, SAP C4C, HubSpot, Marketo, LinkedIn Sales Navigator and contact database management.</p>
       </div>
-
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <div class="skill-icon">⚙️</div>
         <h3>Data Quality & Management</h3>
-        <p>
-          Data cleansing, validation, enrichment, duplicate checks,
-          email verification and database accuracy.
-        </p>
+        <p>Data cleansing, validation, enrichment, duplicate checks, email verification and database accuracy.</p>
       </div>
-
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <div class="skill-icon">🤖</div>
         <h3>AI & Automation</h3>
-        <p>
-          ChatGPT, Gemini, Grok, AI prompt specialization
-          and research workflow automation.
-        </p>
+        <p>ChatGPT, Gemini, Grok, AI prompt specialization and research workflow automation.</p>
       </div>
-
-      <div class="skill-card">
+      <div class="skill-card reveal">
         <div class="skill-icon">📈</div>
         <h3>MIS & Reconciliation</h3>
-        <p>
-          Daily, weekly and monthly reporting, bank reconciliation,
-          vendor reconciliation and financial data analysis.
-        </p>
+        <p>Daily, weekly and monthly reporting, bank reconciliation, vendor reconciliation and financial data analysis.</p>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-
 <section id="projects">
   <div class="container">
-
-    <div class="section-label">03 / Selected Work</div>
-    <h2 class="section-title">What I Work On</h2>
-
-    <p class="section-intro">
+    <div class="section-label reveal">03 / Selected Work</div>
+    <h2 class="section-title reveal">What I Work On</h2>
+    <p class="section-intro reveal">
       Representative examples of my professional work areas
       and practical data workflows. Client information and
       confidential records are not displayed.
     </p>
 
     <div class="projects-grid">
-
-      <div class="project-card">
+      <div class="project-card reveal">
         <div class="project-number">WORKFLOW 01 / DATA QUALITY</div>
         <h3>Data Quality Audit & Validation</h3>
-        <p>
-          Reviewing large contact datasets to identify duplicate
-          records, invalid email addresses, inconsistent phone
-          formats, missing information and data quality issues.
-          Standardizing records to improve database reliability.
-        </p>
-        <div class="project-tags">
-          <span>Excel</span>
-          <span>Data Auditing</span>
-          <span>Email Validation</span>
-          <span>Data Cleaning</span>
-        </div>
+        <p>Reviewing large contact datasets to identify duplicate records, invalid email addresses, inconsistent phone formats, missing information and data quality issues. Standardizing records to improve database reliability.</p>
+        <div class="project-tags"><span>Excel</span><span>Data Auditing</span><span>Email Validation</span><span>Data Cleaning</span></div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal">
         <div class="project-number">WORKFLOW 02 / RESEARCH</div>
         <h3>Global Company & Contact Research</h3>
-        <p>
-          Conducting secondary research to identify organizations,
-          senior executives and relevant decision-makers across
-          international markets. Building structured contact
-          databases using professional research platforms.
-        </p>
-        <div class="project-tags">
-          <span>LinkedIn Sales Navigator</span>
-          <span>ZoomInfo</span>
-          <span>Crunchbase</span>
-          <span>Research</span>
-        </div>
+        <p>Conducting secondary research to identify organizations, senior executives and relevant decision-makers across international markets. Building structured contact databases using professional research platforms.</p>
+        <div class="project-tags"><span>LinkedIn Sales Navigator</span><span>ZoomInfo</span><span>Crunchbase</span><span>Research</span></div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal">
         <div class="project-number">WORKFLOW 03 / AUTOMATION</div>
         <h3>Python-Based Research Automation</h3>
-        <p>
-          Exploring and developing automated workflows for
-          web research, information extraction, company validation
-          and repetitive data collection using Python and
-          browser automation tools.
-        </p>
-        <div class="project-tags">
-          <span>Python</span>
-          <span>Selenium</span>
-          <span>Web Scraping</span>
-          <span>Automation</span>
-        </div>
+        <p>Exploring and developing automated workflows for web research, information extraction, company validation and repetitive data collection using Python and browser automation tools.</p>
+        <div class="project-tags"><span>Python</span><span>Selenium</span><span>Web Scraping</span><span>Automation</span></div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal">
         <div class="project-number">WORKFLOW 04 / DATA MANAGEMENT</div>
         <h3>CRM & Database Enrichment</h3>
-        <p>
-          Maintaining and enriching company and contact databases
-          through structured research, data standardization,
-          email verification and CRM updates to support
-          business development and marketing activities.
-        </p>
-        <div class="project-tags">
-          <span>Salesforce</span>
-          <span>HubSpot</span>
-          <span>SAP C4C</span>
-          <span>Data Enrichment</span>
-        </div>
+        <p>Maintaining and enriching company and contact databases through structured research, data standardization, email verification and CRM updates to support business development and marketing activities.</p>
+        <div class="project-tags"><span>Salesforce</span><span>HubSpot</span><span>SAP C4C</span><span>Data Enrichment</span></div>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-
 <section class="experience-section" id="experience">
   <div class="container">
-
-    <div class="section-label">04 / Career</div>
-    <h2 class="section-title">Professional Experience</h2>
-
-    <p class="section-intro">
+    <div class="section-label reveal">04 / Career</div>
+    <h2 class="section-title reveal">Professional Experience</h2>
+    <p class="section-intro reveal">
       My professional journey across data research,
       management, manufacturing and accounting.
     </p>
 
     <div class="timeline">
-
-      <div class="timeline-item">
+      <div class="timeline-item reveal">
         <div class="timeline-date">NOVEMBER 2025 — PRESENT</div>
         <h3>Data Mining & Research Specialist</h3>
-        <div class="company">
-          Information Security Media Group (ISMG) · Gurugram
-        </div>
+        <div class="company">Information Security Media Group (ISMG) · Gurugram</div>
         <ul>
-          <li>
-            Conduct large-scale data mining and secondary research
-            across global cybersecurity and enterprise databases.
-          </li>
-          <li>
-            Identify and validate C-level and senior decision-makers
-            using LinkedIn Sales Navigator and research platforms.
-          </li>
-          <li>
-            Build and verify 80–120+ corporate email addresses daily
-            using domain pattern analysis and validation tools.
-          </li>
-          <li>
-            Perform data cleansing, enrichment and CRM updates,
-            maintaining 95%+ data accuracy as stated in my CV.
-          </li>
-          <li>
-            Create targeted contact databases for marketing
-            campaigns, webinars and global cybersecurity events.
-          </li>
-          <li>
-            Manage large datasets using advanced Excel functions.
-          </li>
+          <li>Conduct large-scale data mining and secondary research across global cybersecurity and enterprise databases.</li>
+          <li>Identify and validate C-level and senior decision-makers using LinkedIn Sales Navigator and research platforms.</li>
+          <li>Build and verify 80–120+ corporate email addresses daily using domain pattern analysis and validation tools.</li>
+          <li>Perform data cleansing, enrichment and CRM updates, maintaining 95%+ data accuracy as stated in my CV.</li>
+          <li>Create targeted contact databases for marketing campaigns, webinars and global cybersecurity events.</li>
+          <li>Manage large datasets using advanced Excel functions.</li>
         </ul>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item reveal">
         <div class="timeline-date">JUNE 2022 — NOVEMBER 2025</div>
         <h3>Data Officer</h3>
         <div class="company">V Solution · Delhi</div>
         <ul>
-          <li>
-            Collected, processed and analyzed large datasets
-            to support data-driven decisions.
-          </li>
-          <li>
-            Conducted secondary research using online databases
-            and professional research platforms.
-          </li>
-          <li>
-            Updated and maintained records in Salesforce,
-            SAP C4C and HubSpot.
-          </li>
-          <li>
-            Prepared daily, weekly and monthly MIS reports.
-          </li>
-          <li>
-            Applied AI tools including ChatGPT, Grok and Gemini
-            for research activities across different domains.
-          </li>
+          <li>Collected, processed and analyzed large datasets to support data-driven decisions.</li>
+          <li>Conducted secondary research using online databases and professional research platforms.</li>
+          <li>Updated and maintained records in Salesforce, SAP C4C and HubSpot.</li>
+          <li>Prepared daily, weekly and monthly MIS reports.</li>
+          <li>Applied AI tools including ChatGPT, Grok and Gemini for research activities across different domains.</li>
         </ul>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item reveal">
         <div class="timeline-date">JUNE 2019 — MAY 2022</div>
         <h3>Back Office Executive</h3>
         <div class="company">Bio Engineering (India) · Delhi</div>
         <ul>
-          <li>
-            Managed sales orders, invoices, purchase orders,
-            debit notes, credit notes and adjustment entries.
-          </li>
-          <li>
-            Supported inventory control and Excel-based
-            administrative data management.
-          </li>
-          <li>
-            Conducted GST, bank and vendor reconciliations.
-          </li>
-          <li>
-            Assisted with government eProcurement tender filing.
-          </li>
+          <li>Managed sales orders, invoices, purchase orders, debit notes, credit notes and adjustment entries.</li>
+          <li>Supported inventory control and Excel-based administrative data management.</li>
+          <li>Conducted GST, bank and vendor reconciliations.</li>
+          <li>Assisted with government eProcurement tender filing.</li>
         </ul>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item reveal">
         <div class="timeline-date">JANUARY 2018 — JANUARY 2019</div>
         <h3>Account Intern</h3>
-        <div class="company">
-          V Kumar and S Kumar Chartered Accountants · Delhi
-        </div>
+        <div class="company">V Kumar and S Kumar Chartered Accountants · Delhi</div>
         <ul>
           <li>Performed bank and vendor reconciliation.</li>
           <li>Prepared debtor and creditor ageing analysis.</li>
-          <li>
-            Supported due diligence audits, cost verification,
-            financial statement analysis and customer KYC checks.
-          </li>
+          <li>Supported due diligence audits, cost verification, financial statement analysis and customer KYC checks.</li>
         </ul>
       </div>
-
     </div>
   </div>
 </section>
-
-<!-- EDUCATION -->
 
 <section id="education">
   <div class="container">
-
-    <div class="section-label">05 / Education</div>
-    <h2 class="section-title">Education & Certification</h2>
+    <div class="section-label reveal">05 / Education</div>
+    <h2 class="section-title reveal">Education & Certification</h2>
 
     <div class="education-grid">
-
-      <div class="education-card">
+      <div class="education-card reveal">
         <h3>Master of Commerce (M.Com)</h3>
         <p>Indira Gandhi National Open University · 2023</p>
       </div>
-
-      <div class="education-card">
+      <div class="education-card reveal">
         <h3>B.Com. (Hons.)</h3>
         <p>University of Delhi · 2020</p>
       </div>
-
-      <div class="education-card">
+      <div class="education-card reveal">
         <h3>Diploma in Information Technology</h3>
-        <p>
-          Lal Bahadur Shastry Training Center · 2016
-        </p>
+        <p>Lal Bahadur Shastry Training Center · 2016</p>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-
 <section id="contact">
   <div class="container">
-
-    <div class="contact-box">
+    <div class="contact-box reveal">
       <div class="section-label">06 / Get In Touch</div>
-
-      <h2>Let's Connect &<br>
-        <span class="gradient">Create Something Valuable.</span>
-      </h2>
-
+      <h2>Let's Connect &<br><span class="gradient">Create Something Valuable.</span></h2>
       <p>
         Interested in data research, data management,
         data quality, analytics or automation?
-        Feel free to connect with me.
+        Connect with me professionally on LinkedIn.
       </p>
 
       <a class="btn btn-primary"
-         href="mailto:Rijwank251@gmail.com">
-        Send Me an Email ↗
+         href="https://www.linkedin.com/in/rizwan-khan-426638132/"
+         target="_blank" rel="noopener noreferrer">
+        Connect on LinkedIn ↗
       </a>
 
       <div class="contact-links">
         <a href="https://www.linkedin.com/in/rizwan-khan-426638132/"
            target="_blank" rel="noopener noreferrer">
-          LinkedIn ↗
-        </a>
-
-        <a href="mailto:Rijwank251@gmail.com">
-          Email ↗
+          LinkedIn Profile ↗
         </a>
       </div>
     </div>
-
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="container">
-    <p>
-      © <span id="year"></span> Rizwan Khan.
-      Designed with purpose & precision.
-    </p>
+    <p>© <span id="year"></span> Rizwan Khan. Designed with purpose & precision.</p>
   </div>
 </footer>
 
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+// Current year
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Rotating professional headline
+const roles = [
+  "Data Research",
+  "Data Quality",
+  "AI & Automation",
+  "Data Management",
+  "Business Intelligence"
+];
+
+const typingText = document.getElementById("typingText");
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeRole() {
+  const current = roles[roleIndex];
+
+  if (deleting) {
+    charIndex--;
+  } else {
+    charIndex++;
+  }
+
+  typingText.textContent = current.substring(0, charIndex);
+
+  let delay = deleting ? 45 : 85;
+
+  if (!deleting && charIndex === current.length) {
+    deleting = true;
+    delay = 1300;
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    roleIndex = (roleIndex + 1) % roles.length;
+    delay = 350;
+  }
+
+  setTimeout(typeRole, delay);
+}
+
+typeRole();
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  revealObserver.observe(el);
+});
+
+// Scroll progress bar
+window.addEventListener("scroll", () => {
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  document.getElementById("progressBar").style.width = progress + "%";
+});
+
+// Custom cursor and mouse-following glow
+const dot = document.getElementById("cursorDot");
+const ring = document.getElementById("cursorRing");
+const glow = document.getElementById("mouseGlow");
+
+let mouseX = 0;
+let mouseY = 0;
+let ringX = 0;
+let ringY = 0;
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+
+    glow.style.left = mouseX + "px";
+    glow.style.top = mouseY + "px";
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+
+    ring.style.left = ringX + "px";
+    ring.style.top = ringY + "px";
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  animateCursor();
+
+  document.querySelectorAll("a, button").forEach(el => {
+    el.addEventListener("mouseenter", () => ring.classList.add("hover"));
+    el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
+  });
+}
+
+// Animated connected particle network
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width = 0;
+let height = 0;
+let animationFrame;
+
+function resizeCanvas() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const count = Math.min(85, Math.floor(width / 17));
+
+  particles = Array.from({ length: count }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - .5) * .35,
+    vy: (Math.random() - .5) * .35,
+    radius: Math.random() * 1.6 + .6
+  }));
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, width, height);
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > width) p.vx *= -1;
+    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(103, 205, 255, .65)";
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dx = p.x - q.x;
+      const dy = p.y - q.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < 115) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(80, 160, 230, ${.14 * (1 - distance / 115)})`;
+        ctx.lineWidth = .7;
+        ctx.stroke();
+      }
+    }
+  }
+
+  animationFrame = requestAnimationFrame(drawParticles);
+}
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+resizeCanvas();
+
+if (!reduceMotion) {
+  drawParticles();
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+// Highlight navigation item while scrolling
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navItems.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+}, { rootMargin: "-35% 0px -55% 0px" });
+
+sections.forEach(section => sectionObserver.observe(section));
 </script>
 
 </body>
