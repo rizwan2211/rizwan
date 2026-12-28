@@ -68,7 +68,7 @@ button {
   display:grid;
   place-items:center;
   overflow:hidden;
-  transition:opacity 0.8s ease, transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.8s;
+  transition:opacity 0.75s ease, visibility 0.75s;
 }
 
 #intro-splash::before {
@@ -82,19 +82,47 @@ button {
 }
 
 .intro-name {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
   font-size:clamp(54px, 12vw, 165px);
   font-weight:800;
-  letter-spacing:-0.05em;
+  letter-spacing:-0.04em;
   line-height:1;
-  text-align:center;
-  background:linear-gradient(100deg, #fff 20%, var(--cyan) 55%, #8292ff 85%);
-  -webkit-background-clip:text;
-  color:transparent;
   transform:scale(1);
-  transition:transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.7s ease;
+  transition:transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
   user-select:none;
 }
 
+.intro-letter {
+  display:inline-block;
+  background:linear-gradient(160deg, #ffffff 20%, var(--cyan) 65%, #8292ff 100%);
+  -webkit-background-clip:text;
+  color:transparent;
+  opacity:0;
+  transform:translateY(-140vh) rotate(-6deg);
+  animation:dropLetter 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+
+.intro-space {
+  width:0.32em;
+}
+
+@keyframes dropLetter {
+  0% {
+    opacity:0;
+    transform:translateY(-140vh) rotate(-6deg);
+  }
+  70% {
+    opacity:1;
+  }
+  100% {
+    opacity:1;
+    transform:translateY(0) rotate(0deg);
+  }
+}
+
+/* Zoom-out exit state */
 #intro-splash.hide {
   opacity:0;
   visibility:hidden;
@@ -102,7 +130,7 @@ button {
 }
 
 #intro-splash.hide .intro-name {
-  transform:scale(0.18);
+  transform:scale(0.15);
   opacity:0;
 }
 
@@ -1006,7 +1034,7 @@ footer span {
 
 <!-- FULLSCREEN INTRO SPLASH -->
 <div id="intro-splash" aria-hidden="true">
-  <div class="intro-name">Rizwan Khan</div>
+  <div class="intro-name" id="introName">Rizwan Khan</div>
 </div>
 
 <div id="progress"></div>
@@ -1520,19 +1548,43 @@ const reduceMotion =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-/* FULLSCREEN INTRO SPLASH */
+/* FULLSCREEN INTRO SPLASH (DROP LETTER BY LETTER -> ZOOM OUT) */
 
 const introSplash = document.getElementById('intro-splash');
+const introName = document.getElementById('introName');
 
-if (introSplash && !reduceMotion) {
+if (introSplash && introName && !reduceMotion) {
+  const text = introName.textContent.trim();
+  introName.textContent = '';
+
+  const delayStep = 80; // ms between each letter drop
+  let letterIndex = 0;
+
+  [...text].forEach(char => {
+    const span = document.createElement('span');
+    if (char === ' ') {
+      span.className = 'intro-space';
+    } else {
+      span.className = 'intro-letter';
+      span.textContent = char;
+      span.style.animationDelay = (letterIndex * delayStep) + 'ms';
+      letterIndex++;
+    }
+    introName.appendChild(span);
+  });
+
+  // Total drop time + short hold before zooming out
+  const totalDropTime = (letterIndex * delayStep) + 650;
+  const holdAfterDrop = 600;
+
   setTimeout(() => {
     introSplash.classList.add('hide');
     document.body.classList.remove('intro-active');
-  }, 1500);
+  }, totalDropTime + holdAfterDrop);
 
   setTimeout(() => {
     introSplash.remove();
-  }, 2400);
+  }, totalDropTime + holdAfterDrop + 900);
 } else {
   document.body.classList.remove('intro-active');
   if (introSplash) introSplash.remove();
