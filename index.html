@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,6 +41,10 @@ body {
   overflow-x:hidden;
 }
 
+body.intro-active {
+  overflow:hidden;
+}
+
 a {
   color:inherit;
   text-decoration:none;
@@ -54,6 +57,53 @@ button {
 ::selection {
   background:var(--cyan);
   color:#071016;
+}
+
+/* INTRO SPLASH SCREEN */
+#intro-splash {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:var(--bg);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  transition:opacity 0.8s ease, transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.8s;
+}
+
+#intro-splash::before {
+  content:"";
+  position:absolute;
+  width:60vw;
+  height:60vw;
+  background:radial-gradient(circle, rgba(101, 231, 239, 0.14), rgba(113, 140, 255, 0.08), transparent 65%);
+  filter:blur(80px);
+  pointer-events:none;
+}
+
+.intro-name {
+  font-size:clamp(54px, 12vw, 165px);
+  font-weight:800;
+  letter-spacing:-0.05em;
+  line-height:1;
+  text-align:center;
+  background:linear-gradient(100deg, #fff 20%, var(--cyan) 55%, #8292ff 85%);
+  -webkit-background-clip:text;
+  color:transparent;
+  transform:scale(1);
+  transition:transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.7s ease;
+  user-select:none;
+}
+
+#intro-splash.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+#intro-splash.hide .intro-name {
+  transform:scale(0.18);
+  opacity:0;
 }
 
 #particles {
@@ -931,6 +981,10 @@ footer span {
 }
 
 @media(prefers-reduced-motion:reduce) {
+  #intro-splash {
+    display:none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -948,7 +1002,12 @@ footer span {
 </style>
 </head>
 
-<body>
+<body class="intro-active">
+
+<!-- FULLSCREEN INTRO SPLASH -->
+<div id="intro-splash" aria-hidden="true">
+  <div class="intro-name">Rizwan Khan</div>
+</div>
 
 <div id="progress"></div>
 <canvas id="particles"></canvas>
@@ -1461,6 +1520,25 @@ const reduceMotion =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
+/* FULLSCREEN INTRO SPLASH */
+
+const introSplash = document.getElementById('intro-splash');
+
+if (introSplash && !reduceMotion) {
+  setTimeout(() => {
+    introSplash.classList.add('hide');
+    document.body.classList.remove('intro-active');
+  }, 1500);
+
+  setTimeout(() => {
+    introSplash.remove();
+  }, 2400);
+} else {
+  document.body.classList.remove('intro-active');
+  if (introSplash) introSplash.remove();
+}
+
+
 /* NAVIGATION */
 
 const header = document.getElementById('header');
@@ -1468,33 +1546,24 @@ const nav = document.getElementById('nav');
 const menuBtn = document.getElementById('menuBtn');
 
 menuBtn.addEventListener('click', () => {
-
   const isOpen = nav.classList.toggle('open');
-
   menuBtn.setAttribute('aria-expanded', String(isOpen));
   menuBtn.textContent = isOpen ? '×' : '☰';
-
 });
 
 nav.querySelectorAll('a').forEach(link => {
-
   link.addEventListener('click', () => {
-
     nav.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.textContent = '☰';
-
   });
-
 });
 
 
 /* SCROLL PROGRESS */
 
 function updateScroll() {
-
   const scrollTop = window.scrollY;
-
   const total =
     document.documentElement.scrollHeight - window.innerHeight;
 
@@ -1502,7 +1571,6 @@ function updateScroll() {
     (total > 0 ? scrollTop / total * 100 : 0) + '%';
 
   header.classList.toggle('scrolled', scrollTop > 40);
-
 }
 
 window.addEventListener('scroll', updateScroll, { passive:true });
@@ -1514,424 +1582,95 @@ updateScroll();
 const revealItems = document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window && !reduceMotion) {
-
   const observer = new IntersectionObserver(entries => {
-
     entries.forEach(entry => {
-
       if (entry.isIntersecting) {
-
         entry.target.classList.add('visible');
         observer.unobserve(entry.target);
-
       }
-
     });
-
   }, { threshold:0.12 });
 
   revealItems.forEach(item => observer.observe(item));
-
 } else {
-
   revealItems.forEach(item => item.classList.add('visible'));
-
 }
 
 
 /* ACTIVE NAVIGATION */
 
 const sections = document.querySelectorAll('main section[id]');
+const navLinks = document.querySelectorAll('nav a');
 
 if ('IntersectionObserver' in window) {
-
   const sectionObserver = new IntersectionObserver(entries => {
-
     entries.forEach(entry => {
-
       if (entry.isIntersecting) {
-
-        nav.querySelectorAll('a').forEach(a =>
-          a.classList.remove('active')
-        );
-
-        const active = nav.querySelector(
-          'a[href="#' + entry.target.id + '"]'
-        );
-
-        if (active) active.classList.add('active');
-
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
       }
-
     });
+  }, { threshold: 0.35 });
 
-  }, { rootMargin:'-35% 0px -55% 0px' });
-
-  sections.forEach(section => sectionObserver.observe(section));
-
+  sections.forEach(sec => sectionObserver.observe(sec));
 }
 
 
-/* MOUSE FOLLOWING LIGHT */
+/* AMBIENT CURSOR GLOW */
 
 const ambient = document.getElementById('ambient');
-
-if (
-  window.matchMedia('(pointer:fine)').matches &&
-  !reduceMotion
-) {
-
-  window.addEventListener('mousemove', event => {
-
-    ambient.style.left = event.clientX + 'px';
-    ambient.style.top = event.clientY + 'px';
-
-  }, { passive:true });
-
+if (ambient && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+  window.addEventListener('mousemove', e => {
+    ambient.style.left = e.clientX + 'px';
+    ambient.style.top = e.clientY + 'px';
+  }, { passive: true });
 }
 
 
-/* 3D SKILL CARDS */
-
-if (
-  window.matchMedia('(pointer:fine)').matches &&
-  !reduceMotion
-) {
-
-  document.querySelectorAll('.skill-card').forEach(card => {
-
-    card.addEventListener('mousemove', event => {
-
-      const rect = card.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-
-      card.style.transform =
-        `perspective(700px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*7}deg) translateY(-4px)`;
-
-    });
-
-    card.addEventListener('mouseleave', () => {
-
-      card.style.transform = '';
-
-    });
-
-  });
-
-}
-
-
-/* BACKGROUND PARTICLE NETWORK */
+/* BACKGROUND PARTICLES */
 
 const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
+if (canvas && !reduceMotion) {
+  const ctx = canvas.getContext('2d');
+  let width, height, particles;
 
-let particles = [];
-let width = 0;
-let height = 0;
-
-const pointer = { x:-1000, y:-1000 };
-
-function resizeCanvas() {
-
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-  width = window.innerWidth;
-  height = window.innerHeight;
-
-  canvas.width = width * ratio;
-  canvas.height = height * ratio;
-
-  canvas.style.width = width + 'px';
-  canvas.style.height = height + 'px';
-
-  ctx.setTransform(ratio,0,0,ratio,0,0);
-
-  const count = Math.min(65, Math.floor(width / 19));
-
-  particles = Array.from({length:count}, () => ({
-
-    x:Math.random()*width,
-    y:Math.random()*height,
-    vx:(Math.random()-.5)*.35,
-    vy:(Math.random()-.5)*.35,
-    r:Math.random()*1.5+.5
-
-  }));
-
-}
-
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
-
-if (window.matchMedia('(pointer:fine)').matches) {
-
-  window.addEventListener('mousemove', e => {
-
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-
-  }, {passive:true});
-
-}
-
-function drawParticles() {
-
-  ctx.clearRect(0,0,width,height);
-
-  particles.forEach((p,i) => {
-
-    p.x += p.vx;
-    p.y += p.vy;
-
-    if (p.x < 0 || p.x > width) p.vx *= -1;
-    if (p.y < 0 || p.y > height) p.vy *= -1;
-
-    const dx = p.x - pointer.x;
-    const dy = p.y - pointer.y;
-    const distance = Math.sqrt(dx*dx + dy*dy);
-
-    if (distance < 120 && distance > 0) {
-
-      p.x += dx/distance*.35;
-      p.y += dy/distance*.35;
-
-    }
-
-    ctx.beginPath();
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle = 'rgba(101,231,239,.55)';
-    ctx.fill();
-
-    for (let j=i+1;j<particles.length;j++) {
-
-      const q = particles[j];
-
-      const x = p.x-q.x;
-      const y = p.y-q.y;
-      const d = Math.sqrt(x*x+y*y);
-
-      if (d < 115) {
-
-        ctx.beginPath();
-        ctx.moveTo(p.x,p.y);
-        ctx.lineTo(q.x,q.y);
-
-        ctx.strokeStyle =
-          `rgba(101,231,239,${(1-d/115)*.12})`;
-
-        ctx.lineWidth = .7;
-        ctx.stroke();
-
-      }
-
-    }
-
-  });
-
-  if (!reduceMotion) requestAnimationFrame(drawParticles);
-
-}
-
-drawParticles();
-
-
-/* =====================================
-   CURSOR EXPLOSION EFFECT
-   ===================================== */
-
-(function () {
-
-  // Disable on touch devices and reduced-motion settings
-  if (
-    window.matchMedia('(pointer: coarse)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) return;
-
-  const explosionCanvas = document.createElement('canvas');
-
-  explosionCanvas.id = 'cursor-explosion';
-
-  document.body.appendChild(explosionCanvas);
-
-  const explosionCtx = explosionCanvas.getContext('2d');
-
-  let sparks = [];
-
-  let lastX = 0;
-  let lastY = 0;
-  let lastBurst = 0;
-
-  const colors = [
-    '#65e7ef',
-    '#718cff',
-    '#b18cff',
-    '#ffffff',
-    '#39c6ff'
-  ];
-
-  function resizeExplosion() {
-
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-    explosionCanvas.width = window.innerWidth * ratio;
-    explosionCanvas.height = window.innerHeight * ratio;
-
-    explosionCanvas.style.width = window.innerWidth + 'px';
-    explosionCanvas.style.height = window.innerHeight + 'px';
-
-    explosionCtx.setTransform(ratio,0,0,ratio,0,0);
-
+  function initParticles() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    const count = Math.min(Math.floor(width / 22), 60);
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.6 + 0.4,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35
+    }));
   }
 
-  resizeExplosion();
-
-  window.addEventListener('resize', resizeExplosion);
-
-  function createExplosion(x,y,amount = 12) {
-
-    for (let i=0; i<amount; i++) {
-
-      const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * 4 + 1.2;
-
-      sparks.push({
-
-        x:x,
-        y:y,
-
-        vx:Math.cos(angle) * speed,
-        vy:Math.sin(angle) * speed,
-
-        size:Math.random() * 3 + 1,
-
-        life:1,
-
-        decay:Math.random() * .025 + .018,
-
-        color:colors[Math.floor(Math.random() * colors.length)],
-
-        gravity:Math.random() * .035
-
-      });
-
-    }
-
-    // Limit the number of particles for smooth performance
-    if (sparks.length > 350) {
-
-      sparks.splice(0, sparks.length - 350);
-
-    }
-
-  }
-
-
-  /* BURST WHEN THE MOUSE MOVES */
-
-  window.addEventListener('pointermove', function(e) {
-
-    const now = performance.now();
-
-    const dx = e.clientX - lastX;
-    const dy = e.clientY - lastY;
-
-    const distance = Math.sqrt(dx*dx + dy*dy);
-
-    if (distance > 12 && now - lastBurst > 30) {
-
-      createExplosion(e.clientX, e.clientY, 10);
-
-      lastBurst = now;
-
-    }
-
-    lastX = e.clientX;
-    lastY = e.clientY;
-
-  }, { passive:true });
-
-
-  /* EXTRA BURST ON CLICK */
-
-  window.addEventListener('pointerdown', function(e) {
-
-    if (e.pointerType === 'mouse') {
-
-      createExplosion(e.clientX, e.clientY, 35);
-
-    }
-
-  }, { passive:true });
-
-
-  /* DRAW PARTICLES */
-
-  function animateExplosion() {
-
-    explosionCtx.clearRect(
-      0,
-      0,
-      window.innerWidth,
-      window.innerHeight
-    );
-
-    for (let i=sparks.length-1; i>=0; i--) {
-
-      const p = sparks[i];
-
+  function animateParticles() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = 'rgba(101, 231, 239, 0.45)';
+    particles.forEach(p => {
       p.x += p.vx;
       p.y += p.vy;
-
-      p.vx *= .97;
-      p.vy *= .97;
-
-      p.vy += p.gravity;
-
-      p.life -= p.decay;
-
-      if (p.life <= 0) {
-
-        sparks.splice(i,1);
-        continue;
-
-      }
-
-      explosionCtx.globalAlpha = Math.max(0,p.life);
-
-      explosionCtx.shadowBlur = 14;
-      explosionCtx.shadowColor = p.color;
-
-      explosionCtx.fillStyle = p.color;
-
-      explosionCtx.beginPath();
-
-      explosionCtx.arc(
-        p.x,
-        p.y,
-        Math.max(.1,p.size*p.life),
-        0,
-        Math.PI*2
-      );
-
-      explosionCtx.fill();
-
-    }
-
-    explosionCtx.globalAlpha = 1;
-    explosionCtx.shadowBlur = 0;
-
-    requestAnimationFrame(animateExplosion);
-
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(animateParticles);
   }
 
-  animateExplosion();
-
-})();
+  window.addEventListener('resize', initParticles);
+  initParticles();
+  animateParticles();
+}
 
 </script>
-
 </body>
 </html>
