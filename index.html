@@ -68,7 +68,7 @@ button {
   display:grid;
   place-items:center;
   overflow:hidden;
-  transition:opacity 0.75s ease, visibility 0.75s;
+  transition:opacity 0.45s ease, visibility 0.45s ease;
 }
 
 #intro-splash::before {
@@ -90,8 +90,9 @@ button {
   letter-spacing:-0.04em;
   line-height:1;
   transform:scale(1);
-  transition:transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
+  transition:transform 0.55s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
   user-select:none;
+  will-change:transform, opacity;
 }
 
 .intro-letter {
@@ -100,8 +101,9 @@ button {
   -webkit-background-clip:text;
   color:transparent;
   opacity:0;
-  transform:translateY(-140vh) rotate(-6deg);
-  animation:dropLetter 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+  transform:translateY(-110vh);
+  animation:dropLetter 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+  will-change:transform, opacity;
 }
 
 .intro-space {
@@ -111,18 +113,18 @@ button {
 @keyframes dropLetter {
   0% {
     opacity:0;
-    transform:translateY(-140vh) rotate(-6deg);
+    transform:translateY(-110vh);
   }
-  70% {
+  65% {
     opacity:1;
   }
   100% {
     opacity:1;
-    transform:translateY(0) rotate(0deg);
+    transform:translateY(0);
   }
 }
 
-/* Zoom-out exit state */
+/* Zoom-out & vanish exit state */
 #intro-splash.hide {
   opacity:0;
   visibility:hidden;
@@ -130,7 +132,7 @@ button {
 }
 
 #intro-splash.hide .intro-name {
-  transform:scale(0.15);
+  transform:scale(0.12);
   opacity:0;
 }
 
@@ -1548,7 +1550,7 @@ const reduceMotion =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
-/* FULLSCREEN INTRO SPLASH (DROP LETTER BY LETTER -> ZOOM OUT) */
+/* FULLSCREEN INTRO SPLASH (R -> i -> z ... in ~2s total -> zoom out & vanish) */
 
 const introSplash = document.getElementById('intro-splash');
 const introName = document.getElementById('introName');
@@ -1557,8 +1559,9 @@ if (introSplash && introName && !reduceMotion) {
   const text = introName.textContent.trim();
   introName.textContent = '';
 
-  const delayStep = 80; // ms between each letter drop
-  let letterIndex = 0;
+  const stepMs = 85;        // stagger between R, i, z, w, a, n, K, h, a, n
+  const dropDuration = 360; // matches CSS animation-duration
+  let letterCount = 0;
 
   [...text].forEach(char => {
     const span = document.createElement('span');
@@ -1567,24 +1570,23 @@ if (introSplash && introName && !reduceMotion) {
     } else {
       span.className = 'intro-letter';
       span.textContent = char;
-      span.style.animationDelay = (letterIndex * delayStep) + 'ms';
-      letterIndex++;
+      span.style.animationDelay = (letterCount * stepMs) + 'ms';
+      letterCount++;
     }
     introName.appendChild(span);
   });
 
-  // Total drop time + short hold before zooming out
-  const totalDropTime = (letterIndex * delayStep) + 650;
-  const holdAfterDrop = 600;
+  const lastDropEnd = (letterCount - 1) * stepMs + dropDuration; // ~1125ms
+  const zoomOutAt = Math.max(lastDropEnd + 175, 1300);            // ~1300ms -> zoom finishes near ~1850ms-2000ms
 
   setTimeout(() => {
     introSplash.classList.add('hide');
     document.body.classList.remove('intro-active');
-  }, totalDropTime + holdAfterDrop);
+  }, zoomOutAt);
 
   setTimeout(() => {
     introSplash.remove();
-  }, totalDropTime + holdAfterDrop + 900);
+  }, zoomOutAt + 700);
 } else {
   document.body.classList.remove('intro-active');
   if (introSplash) introSplash.remove();
